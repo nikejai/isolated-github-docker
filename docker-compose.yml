@@ -1,0 +1,15 @@
+services:
+  github-auth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: project-github-auth
+    working_dir: /workspace
+    user: root
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/workspace
+      - ./.docker/github-auth/ssh:/root/.ssh
+      - ./.docker/github-auth/gh:/root/.config/gh
+      - ./.docker/github-auth/git/.gitconfig:/root/.gitconfig
